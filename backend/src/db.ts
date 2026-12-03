@@ -4084,6 +4084,81 @@ export async function bootstrap() {
         logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       );
       CREATE INDEX IF NOT EXISTS idx_tamponade_pat ON cardiac_tamponade_drainage_logs(patient_id);
+
+      -- Phase 136: THYROID-STORM-BURCH-WARTOFSKY
+      CREATE TABLE IF NOT EXISTS thyroid_storm_bwps_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        bwps_total_score INTEGER NOT NULL,
+        storm_classification VARCHAR(32) NOT NULL,
+        iodine_timing_safe BOOLEAN NOT NULL DEFAULT FALSE,
+        aspirin_contraindication_alert BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_thyroid_storm_pat ON thyroid_storm_bwps_logs(patient_id);
+
+      -- Phase 137: HYPERTHERMIC-SYNDROME-ARBITRATOR
+      CREATE TABLE IF NOT EXISTS hyperthermic_syndrome_evals (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        primary_syndrome VARCHAR(48) NOT NULL,
+        larach_mh_score INTEGER NOT NULL DEFAULT 0,
+        hunter_ss_positive BOOLEAN NOT NULL DEFAULT FALSE,
+        nms_likelihood VARCHAR(32) NOT NULL,
+        dantrolene_indicated BOOLEAN NOT NULL DEFAULT FALSE,
+        cyproheptadine_indicated BOOLEAN NOT NULL DEFAULT FALSE,
+        bromocriptine_indicated BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_hyperthermia_pat ON hyperthermic_syndrome_evals(patient_id);
+
+      -- Phase 138: TUMOR-LYSIS-CAIRO-BISHOP
+      CREATE TABLE IF NOT EXISTS tumor_lysis_syndrome_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        lab_tls_criteria_met INTEGER NOT NULL DEFAULT 0,
+        lab_tls_present BOOLEAN NOT NULL DEFAULT FALSE,
+        clinical_tls_present BOOLEAN NOT NULL DEFAULT FALSE,
+        calcium_phosphate_product NUMERIC(5,1) NOT NULL,
+        rasburicase_indicated BOOLEAN NOT NULL DEFAULT FALSE,
+        g6pd_contraindication_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_tls_pat ON tumor_lysis_syndrome_logs(patient_id);
+
+      -- Phase 139: HLH-HSCORE-CYTOKINE-STORM
+      CREATE TABLE IF NOT EXISTS hlh_hscore_evals (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        hscore_total INTEGER NOT NULL,
+        hlh_probability_pct NUMERIC(4,1) NOT NULL,
+        hlh_risk_tier VARCHAR(32) NOT NULL,
+        recommended_regimen TEXT NOT NULL,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      ALTER TABLE hlh_hscore_evals ALTER COLUMN recommended_regimen TYPE TEXT;
+      CREATE INDEX IF NOT EXISTS idx_hlh_pat ON hlh_hscore_evals(patient_id);
+
+      -- Phase 140: MYASTHENIC-CRISIS-CHOLINERGIC-GUARD
+      CREATE TABLE IF NOT EXISTS myasthenic_crisis_evals (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        crisis_type VARCHAR(48) NOT NULL,
+        intubation_20_30_40_triggered BOOLEAN NOT NULL DEFAULT FALSE,
+        vital_capacity_ml_kg NUMERIC(4,1) NOT NULL,
+        nif_cmh2o INTEGER NOT NULL,
+        mep_cmh2o INTEGER NOT NULL,
+        offending_drug_count INTEGER NOT NULL DEFAULT 0,
+        immunomodulation_plan TEXT NOT NULL,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      ALTER TABLE myasthenic_crisis_evals ALTER COLUMN immunomodulation_plan TYPE TEXT;
+      CREATE INDEX IF NOT EXISTS idx_mg_crisis_pat ON myasthenic_crisis_evals(patient_id);
     `);
 
     console.log('Database tables and indexes verified/created.');

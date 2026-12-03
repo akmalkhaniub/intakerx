@@ -127,6 +127,11 @@ import { EcmoRecirculationService } from '../services/ecmoRecirculation';
 import { VentilatorAsynchronyService } from '../services/ventilatorAsynchrony';
 import { VasoplegicShockRescueService } from '../services/vasoplegicShockRescue';
 import { CardiacTamponadeDrainageService } from '../services/cardiacTamponadeDrainage';
+import { ThyroidStormBurchWartofskyService } from '../services/thyroidStormBurchWartofsky';
+import { HyperthermicSyndromeArbitratorService } from '../services/hyperthermicSyndromeArbitrator';
+import { TumorLysisCairoBishopService } from '../services/tumorLysisCairoBishop';
+import { HlhHscoreCytokineService } from '../services/hlhHscoreCytokine';
+import { MyasthenicCrisisGuardService } from '../services/myasthenicCrisisGuard';
 
 const router = Router();
 
@@ -10530,6 +10535,65 @@ router.post('/cardiac-tamponade/evaluate', async (req: AuthenticatedRequest, res
     res.json(result);
   } catch (error: any) {
     console.error('Error in /cardiac-tamponade/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// ============================================================================
+// SUITE 13: ENDOCRINE, HYPERTHERMIC TOXIDROMES, ONCO-LYSIS & AUTOIMMUNE CRISES (PHASES 136–140)
+// ============================================================================
+
+// --- Phase 136: THYROID-STORM-BURCH-WARTOFSKY ---
+router.post('/thyroid-storm/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await ThyroidStormBurchWartofskyService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /thyroid-storm/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 137: HYPERTHERMIC-SYNDROME-ARBITRATOR ---
+router.post('/hyperthermic-syndrome/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await HyperthermicSyndromeArbitratorService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /hyperthermic-syndrome/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 138: TUMOR-LYSIS-CAIRO-BISHOP ---
+router.post('/tumor-lysis/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await TumorLysisCairoBishopService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /tumor-lysis/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 139: HLH-HSCORE-CYTOKINE-STORM ---
+router.post('/hlh-hscore/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await HlhHscoreCytokineService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /hlh-hscore/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 140: MYASTHENIC-CRISIS-CHOLINERGIC-GUARD ---
+router.post('/myasthenic-crisis/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await MyasthenicCrisisGuardService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /myasthenic-crisis/evaluate:', error);
     res.status(500).json({ error: error.message });
   }
 });
