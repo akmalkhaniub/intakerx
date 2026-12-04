@@ -4159,6 +4159,75 @@ export async function bootstrap() {
       );
       ALTER TABLE myasthenic_crisis_evals ALTER COLUMN immunomodulation_plan TYPE TEXT;
       CREATE INDEX IF NOT EXISTS idx_mg_crisis_pat ON myasthenic_crisis_evals(patient_id);
+
+      -- Phase 141: MASSIVE-PE-PERT-STRATIFIER
+      CREATE TABLE IF NOT EXISTS massive_pe_pert_evals (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        spesi_score INTEGER NOT NULL,
+        shock_index NUMERIC(4,2) NOT NULL,
+        pe_risk_category VARCHAR(32) NOT NULL,
+        reperfusion_strategy TEXT NOT NULL,
+        rv_fluid_caution_alert BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_pe_pert_pat ON massive_pe_pert_evals(patient_id);
+
+      -- Phase 142: VARICEAL-HEMORRHAGE-HVPG-SENGSTAKEN
+      CREATE TABLE IF NOT EXISTS variceal_hemorrhage_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        child_pugh_score INTEGER NOT NULL,
+        child_pugh_class VARCHAR(8) NOT NULL,
+        overtransfusion_hazard_alert BOOLEAN NOT NULL DEFAULT FALSE,
+        preemptive_tips_indicated BOOLEAN NOT NULL DEFAULT FALSE,
+        rescue_tamponade_indicated BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_variceal_pat ON variceal_hemorrhage_logs(patient_id);
+
+      -- Phase 143: SJS-TEN-SCORTEN-BURN-ICU
+      CREATE TABLE IF NOT EXISTS sjs_ten_scorten_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        scorten_score INTEGER NOT NULL,
+        predicted_mortality_pct NUMERIC(4,1) NOT NULL,
+        epidermal_classification VARCHAR(32) NOT NULL,
+        burn_icu_transfer_indicated BOOLEAN NOT NULL DEFAULT FALSE,
+        fluid_resuscitation_24h_ml INTEGER NOT NULL,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_sjs_ten_pat ON sjs_ten_scorten_logs(patient_id);
+
+      -- Phase 144: AMNIOTIC-FLUID-EMBOLISM-AFE
+      CREATE TABLE IF NOT EXISTS amniotic_fluid_embolism_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        obstetric_isth_dic_score INTEGER NOT NULL,
+        afe_criteria_met BOOLEAN NOT NULL DEFAULT FALSE,
+        perimortem_cesarean_indicated BOOLEAN NOT NULL DEFAULT FALSE,
+        fibrinogen_target_met BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_afe_pat ON amniotic_fluid_embolism_logs(patient_id);
+
+      -- Phase 145: HYPERTENSIVE-EMERGENCY-AORTIC-PRES
+      CREATE TABLE IF NOT EXISTS hypertensive_emergency_evals (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        emergency_phenotype VARCHAR(48) NOT NULL,
+        current_map_mmhg INTEGER NOT NULL,
+        target_sbp_ceiling_mmhg INTEGER NOT NULL,
+        sequence_safety_violation BOOLEAN NOT NULL DEFAULT FALSE,
+        first_line_agent TEXT NOT NULL,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_htn_emerg_pat ON hypertensive_emergency_evals(patient_id);
     `);
 
     console.log('Database tables and indexes verified/created.');

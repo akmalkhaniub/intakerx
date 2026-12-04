@@ -132,6 +132,11 @@ import { HyperthermicSyndromeArbitratorService } from '../services/hyperthermicS
 import { TumorLysisCairoBishopService } from '../services/tumorLysisCairoBishop';
 import { HlhHscoreCytokineService } from '../services/hlhHscoreCytokine';
 import { MyasthenicCrisisGuardService } from '../services/myasthenicCrisisGuard';
+import { MassivePePertStratifierService } from '../services/massivePePertStratifier';
+import { VaricealHemorrhagePortalService } from '../services/varicealHemorrhagePortal';
+import { SjsTenScortenService } from '../services/sjsTenScorten';
+import { AmnioticFluidEmbolismService } from '../services/amnioticFluidEmbolism';
+import { HypertensiveEmergencyTargetsService } from '../services/hypertensiveEmergencyTargets';
 
 const router = Router();
 
@@ -10594,6 +10599,65 @@ router.post('/myasthenic-crisis/evaluate', async (req: AuthenticatedRequest, res
     res.json(result);
   } catch (error: any) {
     console.error('Error in /myasthenic-crisis/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// ============================================================================
+// SUITE 14: PULMONARY VASCULAR, PORTAL, DERMATOLOGIC, OB-AFE & HTN EMERGENCIES (PHASES 141–145)
+// ============================================================================
+
+// --- Phase 141: MASSIVE-PE-PERT-STRATIFIER ---
+router.post('/massive-pe-pert/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await MassivePePertStratifierService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /massive-pe-pert/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 142: VARICEAL-HEMORRHAGE-HVPG-SENGSTAKEN ---
+router.post('/variceal-hemorrhage/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await VaricealHemorrhagePortalService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /variceal-hemorrhage/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 143: SJS-TEN-SCORTEN-BURN-ICU ---
+router.post('/sjs-ten-scorten/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await SjsTenScortenService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /sjs-ten-scorten/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 144: AMNIOTIC-FLUID-EMBOLISM-AFE ---
+router.post('/amniotic-fluid-embolism/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await AmnioticFluidEmbolismService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /amniotic-fluid-embolism/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 145: HYPERTENSIVE-EMERGENCY-AORTIC-PRES ---
+router.post('/hypertensive-emergency/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await HypertensiveEmergencyTargetsService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /hypertensive-emergency/evaluate:', error);
     res.status(500).json({ error: error.message });
   }
 });
