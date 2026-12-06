@@ -137,6 +137,11 @@ import { VaricealHemorrhagePortalService } from '../services/varicealHemorrhageP
 import { SjsTenScortenService } from '../services/sjsTenScorten';
 import { AmnioticFluidEmbolismService } from '../services/amnioticFluidEmbolism';
 import { HypertensiveEmergencyTargetsService } from '../services/hypertensiveEmergencyTargets';
+import { NecrotizingFasciitisLrinecService } from '../services/necrotizingFasciitisLrinec';
+import { AlcoholWithdrawalPhenobarbService } from '../services/alcoholWithdrawalPhenobarb';
+import { ToxicAlcoholOsmolalGapService } from '../services/toxicAlcoholOsmolalGap';
+import { LocalAnestheticToxicityLastService } from '../services/localAnestheticToxicityLast';
+import { OrbitalCompartmentCanthotomyService } from '../services/orbitalCompartmentCanthotomy';
 
 const router = Router();
 
@@ -10658,6 +10663,65 @@ router.post('/hypertensive-emergency/evaluate', async (req: AuthenticatedRequest
     res.json(result);
   } catch (error: any) {
     console.error('Error in /hypertensive-emergency/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// ============================================================================
+// SUITE 15: TOXICOLOGY, NECROTIZING SOFT TISSUE, WITHDRAWAL & OPHTHALMIC CRISES (PHASES 146–150)
+// ============================================================================
+
+// --- Phase 146: NECROTIZING-FASCIITIS-LRINEC ---
+router.post('/necrotizing-fasciitis/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await NecrotizingFasciitisLrinecService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /necrotizing-fasciitis/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 147: ALCOHOL-WITHDRAWAL-CIWA-PHENOBARB ---
+router.post('/alcohol-withdrawal/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await AlcoholWithdrawalPhenobarbService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /alcohol-withdrawal/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 148: TOXIC-ALCOHOL-OSMOLAL-GAP ---
+router.post('/toxic-alcohol/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await ToxicAlcoholOsmolalGapService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /toxic-alcohol/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 149: LOCAL-ANESTHETIC-TOXICITY-LAST ---
+router.post('/local-anesthetic-last/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await LocalAnestheticToxicityLastService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /local-anesthetic-last/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 150: ACUTE-ORBITAL-COMPARTMENT-CANTHOTOMY ---
+router.post('/orbital-compartment/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await OrbitalCompartmentCanthotomyService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /orbital-compartment/evaluate:', error);
     res.status(500).json({ error: error.message });
   }
 });
