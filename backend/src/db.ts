@@ -4228,6 +4228,73 @@ export async function bootstrap() {
         logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       );
       CREATE INDEX IF NOT EXISTS idx_htn_emerg_pat ON hypertensive_emergency_evals(patient_id);
+
+      -- Phase 146: NECROTIZING-FASCIITIS-LRINEC
+      CREATE TABLE IF NOT EXISTS necrotizing_fasciitis_lrinec_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        lrinec_score INTEGER NOT NULL,
+        lrinec_risk_tier VARCHAR(32) NOT NULL,
+        hard_signs_override BOOLEAN NOT NULL DEFAULT FALSE,
+        emergent_debridement_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        clindamycin_antitoxin_included BOOLEAN NOT NULL DEFAULT TRUE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_nsti_lrinec_pat ON necrotizing_fasciitis_lrinec_logs(patient_id);
+
+      -- Phase 147: ALCOHOL-WITHDRAWAL-CIWA-PHENOBARB
+      CREATE TABLE IF NOT EXISTS alcohol_withdrawal_phenobarb_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        ciwa_ar_score INTEGER NOT NULL,
+        benzo_refractory_dt BOOLEAN NOT NULL DEFAULT FALSE,
+        phenobarbital_load_mg INTEGER NOT NULL DEFAULT 0,
+        thiamine_before_dextrose_alert BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_etoh_pheno_pat ON alcohol_withdrawal_phenobarb_logs(patient_id);
+
+      -- Phase 148: TOXIC-ALCOHOL-OSMOLAL-GAP
+      CREATE TABLE IF NOT EXISTS toxic_alcohol_osmolal_evals (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        calculated_osmolality NUMERIC(5,1) NOT NULL,
+        osmolal_gap NUMERIC(5,1) NOT NULL,
+        anion_gap NUMERIC(4,1) NOT NULL,
+        fomepizole_load_mg INTEGER NOT NULL DEFAULT 0,
+        extrip_hemodialysis_indicated BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_tox_alc_pat ON toxic_alcohol_osmolal_evals(patient_id);
+
+      -- Phase 149: LOCAL-ANESTHETIC-TOXICITY-LAST
+      CREATE TABLE IF NOT EXISTS local_anesthetic_last_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        last_severity_stage VARCHAR(32) NOT NULL,
+        lipid_bolus_ml INTEGER NOT NULL,
+        max_epi_bolus_mcg INTEGER NOT NULL,
+        prohibited_drug_alert BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_last_tox_pat ON local_anesthetic_last_logs(patient_id);
+
+      -- Phase 150: ACUTE-ORBITAL-COMPARTMENT-CANTHOTOMY
+      CREATE TABLE IF NOT EXISTS orbital_compartment_canthotomy_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        intraocular_pressure_mmhg INTEGER NOT NULL,
+        ischemia_minutes_elapsed INTEGER NOT NULL,
+        immediate_canthotomy_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        ct_delay_prohibited BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_ocs_canth_pat ON orbital_compartment_canthotomy_logs(patient_id);
     `);
 
     console.log('Database tables and indexes verified/created.');
