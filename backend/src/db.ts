@@ -4363,6 +4363,75 @@ export async function bootstrap() {
         logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       );
       CREATE INDEX IF NOT EXISTS idx_ped_airway_pat ON pediatric_upper_airway_logs(patient_id);
+
+      -- Phase 156: BACTERIAL-MENINGITIS-EMPIRIC-DEX
+      CREATE TABLE IF NOT EXISTS bacterial_meningitis_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        ct_before_lp_required BOOLEAN NOT NULL DEFAULT FALSE,
+        no_lp_delay_guard_triggered BOOLEAN NOT NULL DEFAULT FALSE,
+        dexamethasone_sequence_alert BOOLEAN NOT NULL DEFAULT FALSE,
+        listeria_coverage_added BOOLEAN NOT NULL DEFAULT FALSE,
+        empiric_regimen TEXT NOT NULL,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_meningitis_pat ON bacterial_meningitis_logs(patient_id);
+
+      -- Phase 157: ACETAMINOPHEN-RUMACK-MATTHEW
+      CREATE TABLE IF NOT EXISTS acetaminophen_nomogram_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        hours_post_ingestion NUMERIC(4,1) NOT NULL,
+        measured_apap_ug_ml NUMERIC(6,1) NOT NULL,
+        nomogram_threshold_ug_ml NUMERIC(6,1) NOT NULL,
+        nac_indicated BOOLEAN NOT NULL DEFAULT FALSE,
+        massive_ingestion_escalation BOOLEAN NOT NULL DEFAULT FALSE,
+        kings_college_transplant_met BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_apap_nomogram_pat ON acetaminophen_nomogram_logs(patient_id);
+
+      -- Phase 158: CARBON-MONOXIDE-HBOT-TRIAGE
+      CREATE TABLE IF NOT EXISTS carbon_monoxide_hbot_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        cohb_percentage NUMERIC(4,1) NOT NULL,
+        is_pregnant BOOLEAN NOT NULL DEFAULT FALSE,
+        hbot_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        hbot_indications_count INTEGER NOT NULL DEFAULT 0,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_co_hbot_pat ON carbon_monoxide_hbot_logs(patient_id);
+
+      -- Phase 159: TESTICULAR-TORSION-TWIST-SALVAGE
+      CREATE TABLE IF NOT EXISTS testicular_torsion_twist_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        twist_score INTEGER NOT NULL,
+        twist_risk_tier VARCHAR(32) NOT NULL,
+        onset_hours_elapsed NUMERIC(4,1) NOT NULL,
+        no_ultrasound_delay_or_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        estimated_salvage_pct INTEGER NOT NULL,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_torsion_twist_pat ON testicular_torsion_twist_logs(patient_id);
+
+      -- Phase 160: SICKLE-CELL-ACUTE-CHEST-EXCHANGE
+      CREATE TABLE IF NOT EXISTS sickle_cell_acs_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        hemoglobin_g_dl NUMERIC(4,1) NOT NULL,
+        exchange_transfusion_indicated BOOLEAN NOT NULL DEFAULT FALSE,
+        hyperviscosity_hazard_alert BOOLEAN NOT NULL DEFAULT FALSE,
+        target_hbs_pct INTEGER NOT NULL DEFAULT 30,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_sickle_acs_pat ON sickle_cell_acs_logs(patient_id);
     `);
 
     console.log('Database tables and indexes verified/created.');
