@@ -4295,6 +4295,74 @@ export async function bootstrap() {
         logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       );
       CREATE INDEX IF NOT EXISTS idx_ocs_canth_pat ON orbital_compartment_canthotomy_logs(patient_id);
+
+      -- Phase 151: METHEMOGLOBINEMIA-CO-OXIMETRY
+      CREATE TABLE IF NOT EXISTS methemoglobinemia_coox_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        methb_percentage NUMERIC(4,1) NOT NULL,
+        saturation_gap_detected BOOLEAN NOT NULL DEFAULT FALSE,
+        methylene_blue_indicated BOOLEAN NOT NULL DEFAULT FALSE,
+        g6pd_block_active BOOLEAN NOT NULL DEFAULT FALSE,
+        serotonin_interaction_warning BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_methb_pat ON methemoglobinemia_coox_logs(patient_id);
+
+      -- Phase 152: ADRENAL-CRISIS-CORTISOL-RESCUE
+      CREATE TABLE IF NOT EXISTS adrenal_crisis_rescue_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        adrenal_crisis_likelihood VARCHAR(32) NOT NULL,
+        stat_hydrocortisone_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        stim_test_delay_blocked BOOLEAN NOT NULL DEFAULT FALSE,
+        osmotic_demyelination_risk BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_adrenal_crisis_pat ON adrenal_crisis_rescue_logs(patient_id);
+
+      -- Phase 153: ACUTE-MESENTERIC-ISCHEMIA-CTA
+      CREATE TABLE IF NOT EXISTS acute_mesenteric_ischemia_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        suspected_etiology VARCHAR(48) NOT NULL,
+        emergent_laparotomy_indicated BOOLEAN NOT NULL DEFAULT FALSE,
+        normal_lactate_trap_warning BOOLEAN NOT NULL DEFAULT FALSE,
+        cta_mandated_stat BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_ami_cta_pat ON acute_mesenteric_ischemia_logs(patient_id);
+
+      -- Phase 154: HYPERCALCEMIC-CRISIS-CALCITONIN
+      CREATE TABLE IF NOT EXISTS hypercalcemic_crisis_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        corrected_calcium_mg_dl NUMERIC(4,1) NOT NULL,
+        crisis_severity_tier VARCHAR(32) NOT NULL,
+        bisphosphonate_renal_blocked BOOLEAN NOT NULL DEFAULT FALSE,
+        denosumab_preferred BOOLEAN NOT NULL DEFAULT FALSE,
+        emergent_hd_indicated BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_hyperca_pat ON hypercalcemic_crisis_logs(patient_id);
+
+      -- Phase 155: PEDIATRIC-UPPER-AIRWAY-WESTLEY
+      CREATE TABLE IF NOT EXISTS pediatric_upper_airway_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        westley_croup_score INTEGER NOT NULL,
+        croup_severity_tier VARCHAR(32) NOT NULL,
+        epiglottitis_suspected BOOLEAN NOT NULL DEFAULT FALSE,
+        hands_off_airway_guard_active BOOLEAN NOT NULL DEFAULT FALSE,
+        dexamethasone_dose_mg NUMERIC(4,1) NOT NULL,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_ped_airway_pat ON pediatric_upper_airway_logs(patient_id);
     `);
 
     console.log('Database tables and indexes verified/created.');
