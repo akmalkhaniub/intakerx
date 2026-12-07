@@ -142,6 +142,11 @@ import { AlcoholWithdrawalPhenobarbService } from '../services/alcoholWithdrawal
 import { ToxicAlcoholOsmolalGapService } from '../services/toxicAlcoholOsmolalGap';
 import { LocalAnestheticToxicityLastService } from '../services/localAnestheticToxicityLast';
 import { OrbitalCompartmentCanthotomyService } from '../services/orbitalCompartmentCanthotomy';
+import { MethemoglobinemiaCooximetryService } from '../services/methemoglobinemiaCooximetry';
+import { AdrenalCrisisRescueService } from '../services/adrenalCrisisRescue';
+import { AcuteMesentericIschemiaService } from '../services/acuteMesentericIschemia';
+import { HypercalcemicCrisisRescueService } from '../services/hypercalcemicCrisisRescue';
+import { PediatricUpperAirwayWestleyService } from '../services/pediatricUpperAirwayWestley';
 
 const router = Router();
 
@@ -10722,6 +10727,65 @@ router.post('/orbital-compartment/evaluate', async (req: AuthenticatedRequest, r
     res.json(result);
   } catch (error: any) {
     console.error('Error in /orbital-compartment/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// ============================================================================
+// SUITE 16: RARE CRITICAL EMERGENCIES — MET-HB, ADRENAL, AMI, HYPERCA & PEDS AIRWAY (PHASES 151–155)
+// ============================================================================
+
+// --- Phase 151: METHEMOGLOBINEMIA-CO-OXIMETRY ---
+router.post('/methemoglobinemia/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await MethemoglobinemiaCooximetryService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /methemoglobinemia/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 152: ADRENAL-CRISIS-CORTISOL-RESCUE ---
+router.post('/adrenal-crisis/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await AdrenalCrisisRescueService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /adrenal-crisis/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 153: ACUTE-MESENTERIC-ISCHEMIA-CTA ---
+router.post('/mesenteric-ischemia/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await AcuteMesentericIschemiaService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /mesenteric-ischemia/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 154: HYPERCALCEMIC-CRISIS-CALCITONIN ---
+router.post('/hypercalcemic-crisis/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await HypercalcemicCrisisRescueService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /hypercalcemic-crisis/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 155: PEDIATRIC-UPPER-AIRWAY-WESTLEY ---
+router.post('/pediatric-upper-airway/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await PediatricUpperAirwayWestleyService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /pediatric-upper-airway/evaluate:', error);
     res.status(500).json({ error: error.message });
   }
 });
