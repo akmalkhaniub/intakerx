@@ -147,6 +147,11 @@ import { AdrenalCrisisRescueService } from '../services/adrenalCrisisRescue';
 import { AcuteMesentericIschemiaService } from '../services/acuteMesentericIschemia';
 import { HypercalcemicCrisisRescueService } from '../services/hypercalcemicCrisisRescue';
 import { PediatricUpperAirwayWestleyService } from '../services/pediatricUpperAirwayWestley';
+import { BacterialMeningitisGuardService } from '../services/bacterialMeningitisGuard';
+import { AcetaminophenRumackMatthewService } from '../services/acetaminophenRumackMatthew';
+import { CarbonMonoxideHbotService } from '../services/carbonMonoxideHbot';
+import { TesticularTorsionTwistService } from '../services/testicularTorsionTwist';
+import { SickleCellAcuteChestService } from '../services/sickleCellAcuteChest';
 
 const router = Router();
 
@@ -10786,6 +10791,65 @@ router.post('/pediatric-upper-airway/evaluate', async (req: AuthenticatedRequest
     res.json(result);
   } catch (error: any) {
     console.error('Error in /pediatric-upper-airway/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// ============================================================================
+// SUITE 17: NEURO-INFECTIOUS, TOX, ENVIRONMENTAL, UROLOGIC & HEME CRISES (PHASES 156–160)
+// ============================================================================
+
+// --- Phase 156: BACTERIAL-MENINGITIS-EMPIRIC-DEX ---
+router.post('/bacterial-meningitis/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await BacterialMeningitisGuardService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /bacterial-meningitis/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 157: ACETAMINOPHEN-RUMACK-MATTHEW ---
+router.post('/acetaminophen-nomogram/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await AcetaminophenRumackMatthewService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /acetaminophen-nomogram/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 158: CARBON-MONOXIDE-HBOT-TRIAGE ---
+router.post('/carbon-monoxide/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await CarbonMonoxideHbotService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /carbon-monoxide/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 159: TESTICULAR-TORSION-TWIST-SALVAGE ---
+router.post('/testicular-torsion/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await TesticularTorsionTwistService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /testicular-torsion/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 160: SICKLE-CELL-ACUTE-CHEST-EXCHANGE ---
+router.post('/sickle-cell-acs/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await SickleCellAcuteChestService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /sickle-cell-acs/evaluate:', error);
     res.status(500).json({ error: error.message });
   }
 });
