@@ -4496,6 +4496,71 @@ export async function bootstrap() {
         logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       );
       CREATE INDEX IF NOT EXISTS idx_salicylate_pat ON salicylate_alkalinization_logs(patient_id);
+
+      -- Phase 166: TCA-SODIUM-CHANNEL-BICARB
+      CREATE TABLE IF NOT EXISTS tca_sodium_channel_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        qrs_duration_ms INTEGER NOT NULL,
+        bicarb_bolus_meq INTEGER NOT NULL,
+        prohibited_antiarrhythmic_alert BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_tca_bicarb_pat ON tca_sodium_channel_logs(patient_id);
+
+      -- Phase 167: MYXEDEMA-COMA-POPOVENIU
+      CREATE TABLE IF NOT EXISTS myxedema_coma_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        popoveniuc_score INTEGER NOT NULL,
+        myxedema_risk_tier VARCHAR(64) NOT NULL,
+        steroid_before_t4_violation BOOLEAN NOT NULL DEFAULT FALSE,
+        active_rewarming_shock_alert BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      ALTER TABLE myxedema_coma_logs ALTER COLUMN myxedema_risk_tier TYPE VARCHAR(64);
+      CREATE INDEX IF NOT EXISTS idx_myxedema_pat ON myxedema_coma_logs(patient_id);
+
+      -- Phase 168: DIGOXIN-IMMUNE-FAB-TOXICITY
+      CREATE TABLE IF NOT EXISTS digoxin_immune_fab_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        digoxin_level_ng_ml NUMERIC(4,1),
+        serum_potassium_meq_l NUMERIC(3,1) NOT NULL,
+        digifab_vials_required INTEGER NOT NULL,
+        digifab_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_digifab_pat ON digoxin_immune_fab_logs(patient_id);
+
+      -- Phase 169: ACUTE-COMPARTMENT-SYNDROME-DELTA-P
+      CREATE TABLE IF NOT EXISTS compartment_syndrome_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        compartment_pressure_mmhg INTEGER NOT NULL,
+        delta_p_mmhg INTEGER NOT NULL,
+        emergent_fasciotomy_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        limb_elevation_hazard_alert BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_compartment_pat ON compartment_syndrome_logs(patient_id);
+
+      -- Phase 170: REFEEDING-SYNDROME-NICE-ELECTROLYTE
+      CREATE TABLE IF NOT EXISTS refeeding_syndrome_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        nice_risk_tier VARCHAR(32) NOT NULL,
+        safe_initial_kcal_day INTEGER NOT NULL,
+        active_refeeding_hypophosphatemia BOOLEAN NOT NULL DEFAULT FALSE,
+        thiamine_before_feed_alert BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_refeeding_pat ON refeeding_syndrome_logs(patient_id);
     `);
 
     console.log('Database tables and indexes verified/created.');
