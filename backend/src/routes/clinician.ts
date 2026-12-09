@@ -152,6 +152,11 @@ import { AcetaminophenRumackMatthewService } from '../services/acetaminophenRuma
 import { CarbonMonoxideHbotService } from '../services/carbonMonoxideHbot';
 import { TesticularTorsionTwistService } from '../services/testicularTorsionTwist';
 import { SickleCellAcuteChestService } from '../services/sickleCellAcuteChest';
+import { BetaBlockerCcbHietService } from '../services/betaBlockerCcbHiet';
+import { ExtremeHypothermiaSwissService } from '../services/extremeHypothermiaSwiss';
+import { AnticoagulantReversalGuardService } from '../services/anticoagulantReversalGuard';
+import { GuillainBarreEgrisService } from '../services/guillainBarreEgris';
+import { SalicylateAlkalinizationService } from '../services/salicylateAlkalinization';
 
 const router = Router();
 
@@ -10850,6 +10855,65 @@ router.post('/sickle-cell-acs/evaluate', async (req: AuthenticatedRequest, res: 
     res.json(result);
   } catch (error: any) {
     console.error('Error in /sickle-cell-acs/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// ============================================================================
+// SUITE 18: CARDIOTOX HIET, HYPOTHERMIA ECMO, ANTICOAG REVERSAL, GBS & SALICYLATE (PHASES 161–165)
+// ============================================================================
+
+// --- Phase 161: BETA-BLOCKER-CCB-HIET-RESCUE ---
+router.post('/bb-ccb-hiet/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await BetaBlockerCcbHietService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /bb-ccb-hiet/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 162: EXTREME-HYPOTHERMIA-SWISS-ECMO ---
+router.post('/extreme-hypothermia/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await ExtremeHypothermiaSwissService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /extreme-hypothermia/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 163: DOAC-WARFARIN-REVERSAL-BLEED ---
+router.post('/anticoagulant-reversal/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await AnticoagulantReversalGuardService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /anticoagulant-reversal/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 164: GUILLAIN-BARRE-EGRIS-RESPIRATORY ---
+router.post('/guillain-barre-egris/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await GuillainBarreEgrisService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /guillain-barre-egris/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 165: SALICYLATE-ASPIRIN-ALKALINIZATION ---
+router.post('/salicylate-alkalinization/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await SalicylateAlkalinizationService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /salicylate-alkalinization/evaluate:', error);
     res.status(500).json({ error: error.message });
   }
 });
