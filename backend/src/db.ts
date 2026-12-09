@@ -4432,6 +4432,70 @@ export async function bootstrap() {
         logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       );
       CREATE INDEX IF NOT EXISTS idx_sickle_acs_pat ON sickle_cell_acs_logs(patient_id);
+
+      -- Phase 161: BETA-BLOCKER-CCB-HIET-RESCUE
+      CREATE TABLE IF NOT EXISTS bb_ccb_hiet_rescue_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        toxidrome_class VARCHAR(32) NOT NULL,
+        hiet_bolus_units INTEGER NOT NULL,
+        hiet_infusion_u_hr INTEGER NOT NULL,
+        va_ecmo_indicated BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_bb_ccb_hiet_pat ON bb_ccb_hiet_rescue_logs(patient_id);
+
+      -- Phase 162: EXTREME-HYPOTHERMIA-SWISS-ECMO
+      CREATE TABLE IF NOT EXISTS extreme_hypothermia_swiss_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        core_temp_c NUMERIC(4,1) NOT NULL,
+        swiss_stage VARCHAR(16) NOT NULL,
+        va_ecmo_rewarming_indicated BOOLEAN NOT NULL DEFAULT FALSE,
+        hold_acls_drugs_below_30c BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_swiss_hypo_pat ON extreme_hypothermia_swiss_logs(patient_id);
+
+      -- Phase 163: DOAC-WARFARIN-REVERSAL-BLEED
+      CREATE TABLE IF NOT EXISTS anticoagulant_reversal_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        anticoagulant_class VARCHAR(32) NOT NULL,
+        reversal_agent TEXT NOT NULL,
+        calculated_dose TEXT NOT NULL,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_anticoag_rev_pat ON anticoagulant_reversal_logs(patient_id);
+
+      -- Phase 164: GUILLAIN-BARRE-EGRIS-RESPIRATORY
+      CREATE TABLE IF NOT EXISTS guillain_barre_egris_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        egris_score INTEGER NOT NULL,
+        intubation_risk_pct INTEGER NOT NULL,
+        icu_admission_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        succinylcholine_prohibited_alert BOOLEAN NOT NULL DEFAULT TRUE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_gbs_egris_pat ON guillain_barre_egris_logs(patient_id);
+
+      -- Phase 165: SALICYLATE-ASPIRIN-ALKALINIZATION
+      CREATE TABLE IF NOT EXISTS salicylate_alkalinization_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        salicylate_level_mg_dl NUMERIC(5,1) NOT NULL,
+        intubation_apnea_hazard_alert BOOLEAN NOT NULL DEFAULT FALSE,
+        urinary_alkalinization_indicated BOOLEAN NOT NULL DEFAULT FALSE,
+        extrip_hd_indicated BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_salicylate_pat ON salicylate_alkalinization_logs(patient_id);
     `);
 
     console.log('Database tables and indexes verified/created.');
