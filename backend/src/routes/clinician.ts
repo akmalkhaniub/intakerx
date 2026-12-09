@@ -157,6 +157,11 @@ import { ExtremeHypothermiaSwissService } from '../services/extremeHypothermiaSw
 import { AnticoagulantReversalGuardService } from '../services/anticoagulantReversalGuard';
 import { GuillainBarreEgrisService } from '../services/guillainBarreEgris';
 import { SalicylateAlkalinizationService } from '../services/salicylateAlkalinization';
+import { TcaSodiumChannelBicarbService } from '../services/tcaSodiumChannelBicarb';
+import { MyxedemaComaPopoveniuService } from '../services/myxedemaComaPopoveniu';
+import { DigoxinImmuneFabService } from '../services/digoxinImmuneFab';
+import { CompartmentSyndromeDeltaPService } from '../services/compartmentSyndromeDeltaP';
+import { RefeedingSyndromeNiceService } from '../services/refeedingSyndromeNice';
 
 const router = Router();
 
@@ -10914,6 +10919,65 @@ router.post('/salicylate-alkalinization/evaluate', async (req: AuthenticatedRequ
     res.json(result);
   } catch (error: any) {
     console.error('Error in /salicylate-alkalinization/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// ============================================================================
+// SUITE 19: TCA BICARB, MYXEDEMA COMA, DIGOXIN FAB, COMPARTMENT & REFEEDING (PHASES 166–170)
+// ============================================================================
+
+// --- Phase 166: TCA-SODIUM-CHANNEL-BICARB ---
+router.post('/tca-sodium-channel/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await TcaSodiumChannelBicarbService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /tca-sodium-channel/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 167: MYXEDEMA-COMA-POPOVENIU ---
+router.post('/myxedema-coma/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await MyxedemaComaPopoveniuService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /myxedema-coma/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 168: DIGOXIN-IMMUNE-FAB-TOXICITY ---
+router.post('/digoxin-immune-fab/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await DigoxinImmuneFabService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /digoxin-immune-fab/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 169: ACUTE-COMPARTMENT-SYNDROME-DELTA-P ---
+router.post('/compartment-syndrome/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await CompartmentSyndromeDeltaPService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /compartment-syndrome/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 170: REFEEDING-SYNDROME-NICE-ELECTROLYTE ---
+router.post('/refeeding-syndrome/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await RefeedingSyndromeNiceService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /refeeding-syndrome/evaluate:', error);
     res.status(500).json({ error: error.message });
   }
 });
