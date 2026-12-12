@@ -4561,6 +4561,69 @@ export async function bootstrap() {
         logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       );
       CREATE INDEX IF NOT EXISTS idx_refeeding_pat ON refeeding_syndrome_logs(patient_id);
+
+      -- Phase 171: CYANIDE-HYDROXOCOBALAMIN-SMOKE
+      CREATE TABLE IF NOT EXISTS cyanide_hydroxocobalamin_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        serum_lactate_mmol_l NUMERIC(4,1) NOT NULL,
+        venous_hyperoxia_present BOOLEAN NOT NULL DEFAULT FALSE,
+        hydroxocobalamin_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        nitrite_co_contraindication_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_cyanide_pat ON cyanide_hydroxocobalamin_logs(patient_id);
+
+      -- Phase 172: ORGANOPHOSPHATE-ATROPINE-2PAM
+      CREATE TABLE IF NOT EXISTS organophosphate_cholinergic_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        next_atropine_doubling_mg INTEGER NOT NULL,
+        pralidoxime_load_mg INTEGER NOT NULL,
+        succinylcholine_block_alert BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_organophos_pat ON organophosphate_cholinergic_logs(patient_id);
+
+      -- Phase 173: HEPATORENAL-SYNDROME-TERLIPRESSIN
+      CREATE TABLE IF NOT EXISTS hepatorenal_terlipressin_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        hrs_aki_criteria_met BOOLEAN NOT NULL DEFAULT FALSE,
+        terlipressin_respiratory_blocked BOOLEAN NOT NULL DEFAULT FALSE,
+        recommended_vasoconstrictor TEXT NOT NULL,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_hrs_terli_pat ON hepatorenal_terlipressin_logs(patient_id);
+
+      -- Phase 174: PEDIATRIC-DKA-CEREBRAL-EDEMA
+      CREATE TABLE IF NOT EXISTS pediatric_dka_edema_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        cerebral_edema_suspected BOOLEAN NOT NULL DEFAULT FALSE,
+        insulin_bolus_violation BOOLEAN NOT NULL DEFAULT FALSE,
+        bicarb_edema_hazard_alert BOOLEAN NOT NULL DEFAULT FALSE,
+        hypertonic_saline_ml INTEGER NOT NULL DEFAULT 0,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_peds_dka_pat ON pediatric_dka_edema_logs(patient_id);
+
+      -- Phase 175: LITHIUM-EXTRIP-NEUROTOXICITY
+      CREATE TABLE IF NOT EXISTS lithium_extrip_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        lithium_level_meq_l NUMERIC(4,2) NOT NULL,
+        toxicity_pattern VARCHAR(32) NOT NULL,
+        extrip_hd_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        diuretic_reabsorption_alert BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_lithium_extrip_pat ON lithium_extrip_logs(patient_id);
     `);
 
     console.log('Database tables and indexes verified/created.');
