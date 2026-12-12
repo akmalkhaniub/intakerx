@@ -162,6 +162,11 @@ import { MyxedemaComaPopoveniuService } from '../services/myxedemaComaPopoveniu'
 import { DigoxinImmuneFabService } from '../services/digoxinImmuneFab';
 import { CompartmentSyndromeDeltaPService } from '../services/compartmentSyndromeDeltaP';
 import { RefeedingSyndromeNiceService } from '../services/refeedingSyndromeNice';
+import { CyanideHydroxocobalaminService } from '../services/cyanideHydroxocobalamin';
+import { OrganophosphateAtropine2pamService } from '../services/organophosphateAtropine2pam';
+import { HepatorenalSyndromeTerlipressinService } from '../services/hepatorenalSyndromeTerlipressin';
+import { PediatricDkaCerebralEdemaService } from '../services/pediatricDkaCerebralEdema';
+import { LithiumExtripNeurotoxicityService } from '../services/lithiumExtripNeurotoxicity';
 
 const router = Router();
 
@@ -10978,6 +10983,65 @@ router.post('/refeeding-syndrome/evaluate', async (req: AuthenticatedRequest, re
     res.json(result);
   } catch (error: any) {
     console.error('Error in /refeeding-syndrome/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// ============================================================================
+// SUITE 20: CYANIDE, ORGANOPHOSPHATE, HRS-AKI, PEDIATRIC DKA & LITHIUM (PHASES 171–175)
+// ============================================================================
+
+// --- Phase 171: CYANIDE-HYDROXOCOBALAMIN-SMOKE ---
+router.post('/cyanide-hydroxocobalamin/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await CyanideHydroxocobalaminService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /cyanide-hydroxocobalamin/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 172: ORGANOPHOSPHATE-ATROPINE-2PAM ---
+router.post('/organophosphate-cholinergic/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await OrganophosphateAtropine2pamService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /organophosphate-cholinergic/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 173: HEPATORENAL-SYNDROME-TERLIPRESSIN ---
+router.post('/hepatorenal-terlipressin/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await HepatorenalSyndromeTerlipressinService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /hepatorenal-terlipressin/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 174: PEDIATRIC-DKA-CEREBRAL-EDEMA ---
+router.post('/pediatric-dka-edema/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await PediatricDkaCerebralEdemaService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /pediatric-dka-edema/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 175: LITHIUM-EXTRIP-NEUROTOXICITY ---
+router.post('/lithium-extrip/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await LithiumExtripNeurotoxicityService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /lithium-extrip/evaluate:', error);
     res.status(500).json({ error: error.message });
   }
 });
