@@ -167,6 +167,11 @@ import { OrganophosphateAtropine2pamService } from '../services/organophosphateA
 import { HepatorenalSyndromeTerlipressinService } from '../services/hepatorenalSyndromeTerlipressin';
 import { PediatricDkaCerebralEdemaService } from '../services/pediatricDkaCerebralEdema';
 import { LithiumExtripNeurotoxicityService } from '../services/lithiumExtripNeurotoxicity';
+import { IronOverdoseDeferoxamineService } from '../services/ironOverdoseDeferoxamine';
+import { HyperkalemiaCardioprotectionService } from '../services/hyperkalemiaCardioprotection';
+import { HitFourTsAnticoagService } from '../services/hitFourTsAnticoag';
+import { AngleClosureGlaucomaIopService } from '../services/angleClosureGlaucomaIop';
+import { BotulismAntitoxinGuardService } from '../services/botulismAntitoxinGuard';
 
 const router = Router();
 
@@ -11042,6 +11047,65 @@ router.post('/lithium-extrip/evaluate', async (req: AuthenticatedRequest, res: R
     res.json(result);
   } catch (error: any) {
     console.error('Error in /lithium-extrip/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// ============================================================================
+// SUITE 21: IRON, HYPERKALEMIA, HIT 4Ts, ANGLE-CLOSURE GLAUCOMA & BOTULISM (PHASES 176–180)
+// ============================================================================
+
+// --- Phase 176: IRON-OVERDOSE-DEFEROXAMINE ---
+router.post('/iron-deferoxamine/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await IronOverdoseDeferoxamineService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /iron-deferoxamine/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 177: HYPERKALEMIA-CARDIOPROTECTION ---
+router.post('/hyperkalemia-cardioprotection/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await HyperkalemiaCardioprotectionService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /hyperkalemia-cardioprotection/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 178: HIT-FOUR-TS-ANTICOAG ---
+router.post('/hit-four-ts/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await HitFourTsAnticoagService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /hit-four-ts/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 179: ANGLE-CLOSURE-GLAUCOMA-IOP ---
+router.post('/angle-closure-glaucoma/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await AngleClosureGlaucomaIopService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /angle-closure-glaucoma/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 180: BOTULISM-ANTITOXIN-GUARD ---
+router.post('/botulism-antitoxin/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await BotulismAntitoxinGuardService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /botulism-antitoxin/evaluate:', error);
     res.status(500).json({ error: error.message });
   }
 });
