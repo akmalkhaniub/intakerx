@@ -99,6 +99,7 @@ import { NeuroToxEnvHemeSuiteHub } from './NeuroToxEnvHemeSuiteHub';
 import { CardiotoxHypoCoagGbsSuiteHub } from './CardiotoxHypoCoagGbsSuiteHub';
 import { ToxEndoOrthoNutrSuiteHub } from './ToxEndoOrthoNutrSuiteHub';
 import { AntidotesHrsPedsSuiteHub } from './AntidotesHrsPedsSuiteHub';
+import { IronHyperkHitGlaucomaBotulismSuiteHub } from './IronHyperkHitGlaucomaBotulismSuiteHub';
 
 interface ClinicianDashboardProps {
   backendUrl: string;
@@ -154,7 +155,7 @@ export default function ClinicianDashboard({ backendUrl }: ClinicianDashboardPro
   const [patientHistory, setPatientHistory] = useState<any[]>([]);
 
   // Security Observability States
-  const [currentTab, setCurrentTab] = useState<'workspace' | 'security' | 'analytics' | 'ehr_sandbox' | 'ambient_scribe' | 'followup_tracker' | 'orders' | 'telehealth' | 'waiting_room' | 'trials' | 'conference' | 'billing_prior_auth' | 'specialized_triage' | 'cac_coding' | 'antimicrobial_pgx' | 'referrals' | 'ipass_rounding' | 'population_health' | 'sepsis_watchdog' | 'revcycle_appeals' | 'hospital_at_home' | 'voice_biomarkers' | 'transfer_center' | 'perioperative' | 'infection_control' | 'meds_to_beds' | 'genomic_tumor_board' | 'behavioral_health' | 'icu_shock' | 'autonomous_cdi' | 'organ_transplant' | 'labor_delivery' | 'cleanroom_compounding' | 'code_stroke' | 'hemo_surge' | 'cath_alert' | 'mcs_hub' | 'trauma_one' | 'nrp_safe' | 'airway_code' | 'tox_alert' | 'crrt_navigator' | 'theranostics' | 'hemo_swan' | 'spine_alert' | 'cbrne_triage' | 'hbot_safe' | 'liver_alive' | 'cds_hooks' | 'tele_icu' | 'neuro_crit' | 'cell_shield' | 'ecpr_command' | 'twin_orchestra' | 'vascular_limb' | 'metabolic_keto' | 'coag_rotem' | 'rounding_hud' | 'pancreas_alert' | 'pheresis_cmd' | 'vad_pulse' | 'comfort_care' | 'code_navigator' | 'pneumo_drain' | 'status_pulmo' | 'aorta_code' | 'graft_pulse' | 'reject_guard' | 'immuno_tdm' | 'prophylax_rx' | 'neo_vent' | 'congenital_heart' | 'pphn_residual' | 'surg_neo' | 'icp_crisis' | 'subarach_nav' | 'status_epilepticus' | 'spinal_cord' | 'maternal_code' | 'preeclampsia_shield' | 'ob_hemorrhage' | 'burn_resus' | 'century_orchestrator' | 'icu_simulator' | 'fhir_cds_gateway' | 'ambient_code' | 'extreme_medicine' | 'space_medicine' | 'closed_loop_icu' | 'precision_governance' | 'specialty_critical_care' | 'trauma_microvascular' | 'cardiothoracic_mcs' | 'endocrine_hyperthermia_onco' | 'vascular_portal_derm_ob' | 'tox_nsti_ophth' | 'rare_emergencies' | 'neuro_tox_env_heme' | 'cardiotox_hypo_coag_gbs' | 'tox_endo_ortho_nutr' | 'antidotes_hrs_peds'>('workspace');
+  const [currentTab, setCurrentTab] = useState<'workspace' | 'security' | 'analytics' | 'ehr_sandbox' | 'ambient_scribe' | 'followup_tracker' | 'orders' | 'telehealth' | 'waiting_room' | 'trials' | 'conference' | 'billing_prior_auth' | 'specialized_triage' | 'cac_coding' | 'antimicrobial_pgx' | 'referrals' | 'ipass_rounding' | 'population_health' | 'sepsis_watchdog' | 'revcycle_appeals' | 'hospital_at_home' | 'voice_biomarkers' | 'transfer_center' | 'perioperative' | 'infection_control' | 'meds_to_beds' | 'genomic_tumor_board' | 'behavioral_health' | 'icu_shock' | 'autonomous_cdi' | 'organ_transplant' | 'labor_delivery' | 'cleanroom_compounding' | 'code_stroke' | 'hemo_surge' | 'cath_alert' | 'mcs_hub' | 'trauma_one' | 'nrp_safe' | 'airway_code' | 'tox_alert' | 'crrt_navigator' | 'theranostics' | 'hemo_swan' | 'spine_alert' | 'cbrne_triage' | 'hbot_safe' | 'liver_alive' | 'cds_hooks' | 'tele_icu' | 'neuro_crit' | 'cell_shield' | 'ecpr_command' | 'twin_orchestra' | 'vascular_limb' | 'metabolic_keto' | 'coag_rotem' | 'rounding_hud' | 'pancreas_alert' | 'pheresis_cmd' | 'vad_pulse' | 'comfort_care' | 'code_navigator' | 'pneumo_drain' | 'status_pulmo' | 'aorta_code' | 'graft_pulse' | 'reject_guard' | 'immuno_tdm' | 'prophylax_rx' | 'neo_vent' | 'congenital_heart' | 'pphn_residual' | 'surg_neo' | 'icp_crisis' | 'subarach_nav' | 'status_epilepticus' | 'spinal_cord' | 'maternal_code' | 'preeclampsia_shield' | 'ob_hemorrhage' | 'burn_resus' | 'century_orchestrator' | 'icu_simulator' | 'fhir_cds_gateway' | 'ambient_code' | 'extreme_medicine' | 'space_medicine' | 'closed_loop_icu' | 'precision_governance' | 'specialty_critical_care' | 'trauma_microvascular' | 'cardiothoracic_mcs' | 'endocrine_hyperthermia_onco' | 'vascular_portal_derm_ob' | 'tox_nsti_ophth' | 'rare_emergencies' | 'neuro_tox_env_heme' | 'cardiotox_hypo_coag_gbs' | 'tox_endo_ortho_nutr' | 'antidotes_hrs_peds' | 'iron_hyperk_hit_glaucoma_botulism'>('workspace');
   const [securityData, setSecurityData] = useState<any>(null);
   const [isLoadingSecurity, setIsLoadingSecurity] = useState<boolean>(false);
 
@@ -3422,6 +3423,14 @@ export default function ClinicianDashboard({ backendUrl }: ClinicianDashboardPro
     );
   };
 
+  const renderIronHyperkHitGlaucomaBotulismSuiteHub = () => {
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', padding: '20px', flex: 1, overflowY: 'auto' }}>
+        <IronHyperkHitGlaucomaBotulismSuiteHub />
+      </div>
+    );
+  };
+
   const renderSecurityObservability = () => {
     if (isLoadingSecurity && !securityData) {
       return (
@@ -5526,6 +5535,24 @@ export default function ClinicianDashboard({ backendUrl }: ClinicianDashboardPro
               >
                 ☣️ SUITE-20-ANTIDOTES
               </button>
+              <button
+                type="button"
+                onClick={() => setCurrentTab('iron_hyperk_hit_glaucoma_botulism')}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: currentTab === 'iron_hyperk_hit_glaucoma_botulism' ? '#f97316' : 'var(--text-muted)',
+                  borderBottom: currentTab === 'iron_hyperk_hit_glaucoma_botulism' ? '2.5px solid #f97316' : 'none',
+                  padding: '6px 12px',
+                  fontSize: '13px',
+                  fontWeight: 'bold',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s',
+                  outline: 'none'
+                }}
+              >
+                🩸 SUITE-21-EMERG-TOX
+              </button>
 </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
@@ -5968,6 +5995,8 @@ export default function ClinicianDashboard({ backendUrl }: ClinicianDashboardPro
               renderToxEndoOrthoNutrSuiteHub()
             ) : currentTab === 'antidotes_hrs_peds' ? (
               renderAntidotesHrsPedsSuiteHub()
+            ) : currentTab === 'iron_hyperk_hit_glaucoma_botulism' ? (
+              renderIronHyperkHitGlaucomaBotulismSuiteHub()
             ) : (
               <div style={styles.workspace}>
           {/* Left Panel: Sessions List */}
