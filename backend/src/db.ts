@@ -4624,6 +4624,73 @@ export async function bootstrap() {
         logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       );
       CREATE INDEX IF NOT EXISTS idx_lithium_extrip_pat ON lithium_extrip_logs(patient_id);
+
+      -- Phase 176: IRON-OVERDOSE-DEFEROXAMINE
+      CREATE TABLE IF NOT EXISTS iron_deferoxamine_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        elemental_iron_mg_kg NUMERIC(6,1) NOT NULL,
+        toxicity_tier VARCHAR(64) NOT NULL,
+        deferoxamine_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        charcoal_ineffective_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_iron_deferox_pat ON iron_deferoxamine_logs(patient_id);
+
+      -- Phase 177: HYPERKALEMIA-CARDIOPROTECTION
+      CREATE TABLE IF NOT EXISTS hyperkalemia_cardioprotection_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        serum_potassium_meq_l NUMERIC(4,2) NOT NULL,
+        iv_calcium_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        peripheral_cacl2_block BOOLEAN NOT NULL DEFAULT FALSE,
+        insulin_hypoglycemia_guard BOOLEAN NOT NULL DEFAULT FALSE,
+        kayexalate_necrosis_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_hyperk_cardio_pat ON hyperkalemia_cardioprotection_logs(patient_id);
+
+      -- Phase 178: HIT-FOUR-TS-ANTICOAG
+      CREATE TABLE IF NOT EXISTS hit_four_ts_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        four_ts_score INTEGER NOT NULL,
+        hit_probability_tier VARCHAR(64) NOT NULL,
+        recommended_anticoagulant TEXT NOT NULL,
+        warfarin_gangrene_block BOOLEAN NOT NULL DEFAULT FALSE,
+        platelet_transfusion_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_hit_fourts_pat ON hit_four_ts_logs(patient_id);
+
+      -- Phase 179: ANGLE-CLOSURE-GLAUCOMA-IOP
+      CREATE TABLE IF NOT EXISTS angle_closure_glaucoma_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        iop_mmhg INTEGER NOT NULL,
+        emergent_lpi_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        mydriatic_contraindication_block BOOLEAN NOT NULL DEFAULT FALSE,
+        mannitol_osmotic_indicated BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_glaucoma_iop_pat ON angle_closure_glaucoma_logs(patient_id);
+
+      -- Phase 180: BOTULISM-ANTITOXIN-GUARD
+      CREATE TABLE IF NOT EXISTS botulism_antitoxin_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        antitoxin_regimen TEXT NOT NULL,
+        antitoxin_stat_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        airway_intubation_alert BOOLEAN NOT NULL DEFAULT FALSE,
+        aminoglycoside_nmb_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_botulism_bat_pat ON botulism_antitoxin_logs(patient_id);
     `);
 
     console.log('Database tables and indexes verified/created.');
