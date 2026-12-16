@@ -4691,6 +4691,70 @@ export async function bootstrap() {
         logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       );
       CREATE INDEX IF NOT EXISTS idx_botulism_bat_pat ON botulism_antitoxin_logs(patient_id);
+
+      -- Phase 181: PHEOCHROMOCYTOMA-ALPHA-BLOCK
+      CREATE TABLE IF NOT EXISTS pheochromocytoma_crisis_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        systolic_bp_mmhg INTEGER NOT NULL,
+        alpha_blockade_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        unopposed_beta_blocker_block BOOLEAN NOT NULL DEFAULT FALSE,
+        crisis_trigger_drug_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_pheo_crisis_pat ON pheochromocytoma_crisis_logs(patient_id);
+
+      -- Phase 182: ISONIAZID-PYRIDOXINE-SEIZURE
+      CREATE TABLE IF NOT EXISTS isoniazid_pyridoxine_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        pyridoxine_dose_grams NUMERIC(5,1) NOT NULL,
+        pyridoxine_stat_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        phenytoin_ineffective_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_inh_b6_pat ON isoniazid_pyridoxine_logs(patient_id);
+
+      -- Phase 183: SULFONYLUREA-OCTREOTIDE
+      CREATE TABLE IF NOT EXISTS sulfonylurea_octreotide_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        nadir_glucose_mg_dl INTEGER NOT NULL,
+        octreotide_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        d50_rebound_trap_alert BOOLEAN NOT NULL DEFAULT FALSE,
+        premature_discharge_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_sulfonylurea_oct_pat ON sulfonylurea_octreotide_logs(patient_id);
+
+      -- Phase 184: WERNICKE-THIAMINE-ENCEPHALOPATHY
+      CREATE TABLE IF NOT EXISTS wernicke_thiamine_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        caine_criteria_score INTEGER NOT NULL,
+        high_dose_iv_thiamine_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        underdosing_or_oral_block BOOLEAN NOT NULL DEFAULT FALSE,
+        dextrose_before_thiamine_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_wernicke_b1_pat ON wernicke_thiamine_logs(patient_id);
+
+      -- Phase 185: METHOTREXATE-GLUCARPIDASE-RESCUE
+      CREATE TABLE IF NOT EXISTS methotrexate_glucarpidase_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        serum_mtx_umol_l NUMERIC(6,2) NOT NULL,
+        glucarpidase_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        folic_acid_substitution_block BOOLEAN NOT NULL DEFAULT FALSE,
+        nephrotoxic_clearance_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_mtx_glucarp_pat ON methotrexate_glucarpidase_logs(patient_id);
     `);
 
     console.log('Database tables and indexes verified/created.');
