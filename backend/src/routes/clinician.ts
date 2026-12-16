@@ -172,6 +172,11 @@ import { HyperkalemiaCardioprotectionService } from '../services/hyperkalemiaCar
 import { HitFourTsAnticoagService } from '../services/hitFourTsAnticoag';
 import { AngleClosureGlaucomaIopService } from '../services/angleClosureGlaucomaIop';
 import { BotulismAntitoxinGuardService } from '../services/botulismAntitoxinGuard';
+import { PheochromocytomaAlphaBlockService } from '../services/pheochromocytomaAlphaBlock';
+import { IsoniazidPyridoxineSeizureService } from '../services/isoniazidPyridoxineSeizure';
+import { SulfonylureaOctreotideService } from '../services/sulfonylureaOctreotide';
+import { WernickeThiamineEncephalopathyService } from '../services/wernickeThiamineEncephalopathy';
+import { MethotrexateGlucarpidaseService } from '../services/methotrexateGlucarpidase';
 
 const router = Router();
 
@@ -11106,6 +11111,65 @@ router.post('/botulism-antitoxin/evaluate', async (req: AuthenticatedRequest, re
     res.json(result);
   } catch (error: any) {
     console.error('Error in /botulism-antitoxin/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// ============================================================================
+// SUITE 22: PHEO, INH PYRIDOXINE, SULFONYLUREA, WERNICKE & METHOTREXATE (PHASES 181–185)
+// ============================================================================
+
+// --- Phase 181: PHEOCHROMOCYTOMA-ALPHA-BLOCK ---
+router.post('/pheochromocytoma-crisis/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await PheochromocytomaAlphaBlockService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /pheochromocytoma-crisis/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 182: ISONIAZID-PYRIDOXINE-SEIZURE ---
+router.post('/isoniazid-pyridoxine/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await IsoniazidPyridoxineSeizureService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /isoniazid-pyridoxine/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 183: SULFONYLUREA-OCTREOTIDE ---
+router.post('/sulfonylurea-octreotide/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await SulfonylureaOctreotideService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /sulfonylurea-octreotide/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 184: WERNICKE-THIAMINE-ENCEPHALOPATHY ---
+router.post('/wernicke-thiamine/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await WernickeThiamineEncephalopathyService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /wernicke-thiamine/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 185: METHOTREXATE-GLUCARPIDASE-RESCUE ---
+router.post('/methotrexate-glucarpidase/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await MethotrexateGlucarpidaseService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /methotrexate-glucarpidase/evaluate:', error);
     res.status(500).json({ error: error.message });
   }
 });
