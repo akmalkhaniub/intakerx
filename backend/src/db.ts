@@ -4755,6 +4755,69 @@ export async function bootstrap() {
         logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       );
       CREATE INDEX IF NOT EXISTS idx_mtx_glucarp_pat ON methotrexate_glucarpidase_logs(patient_id);
+
+      -- Phase 186: HYPONATREMIA-ODS-GUARD
+      CREATE TABLE IF NOT EXISTS hyponatremia_ods_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        current_na_meq_l NUMERIC(5,1) NOT NULL,
+        na_rise_24h_meq_l NUMERIC(5,1) NOT NULL,
+        hypertonic_saline_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        ddavp_d5w_brake_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_hypona_ods_pat ON hyponatremia_ods_logs(patient_id);
+
+      -- Phase 187: HYDROFLUORIC-ACID-CALCIUM
+      CREATE TABLE IF NOT EXISTS hydrofluoric_acid_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        hf_concentration_pct INTEGER NOT NULL,
+        systemic_vf_risk_high BOOLEAN NOT NULL DEFAULT FALSE,
+        subq_cacl2_necrosis_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_hf_calcium_pat ON hydrofluoric_acid_logs(patient_id);
+
+      -- Phase 188: INFECTIVE-ENDOCARDITIS-SURGERY
+      CREATE TABLE IF NOT EXISTS infective_endocarditis_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        vegetation_size_mm NUMERIC(4,1) NOT NULL,
+        urgent_valve_surgery_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        anticoag_ich_block BOOLEAN NOT NULL DEFAULT FALSE,
+        abscess_av_block_alert BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_ie_surgery_pat ON infective_endocarditis_logs(patient_id);
+
+      -- Phase 189: COLCHICINE-TOXICITY-GUARD
+      CREATE TABLE IF NOT EXISTS colchicine_toxicity_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        colchicine_mg_kg NUMERIC(5,2) NOT NULL,
+        mortality_risk_tier VARCHAR(64) NOT NULL,
+        hemodialysis_ineffective_block BOOLEAN NOT NULL DEFAULT FALSE,
+        cyp3a4_pgp_interaction_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_colchicine_tox_pat ON colchicine_toxicity_logs(patient_id);
+
+      -- Phase 190: EPIGLOTTITIS-AIRWAY-GUARD
+      CREATE TABLE IF NOT EXISTS epiglottitis_airway_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        or_airway_setup_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        tongue_depressor_supine_block BOOLEAN NOT NULL DEFAULT FALSE,
+        agitation_iv_delay_alert BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_epiglottitis_air_pat ON epiglottitis_airway_logs(patient_id);
     `);
 
     console.log('Database tables and indexes verified/created.');
