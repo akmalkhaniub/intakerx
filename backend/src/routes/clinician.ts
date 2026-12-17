@@ -177,6 +177,11 @@ import { IsoniazidPyridoxineSeizureService } from '../services/isoniazidPyridoxi
 import { SulfonylureaOctreotideService } from '../services/sulfonylureaOctreotide';
 import { WernickeThiamineEncephalopathyService } from '../services/wernickeThiamineEncephalopathy';
 import { MethotrexateGlucarpidaseService } from '../services/methotrexateGlucarpidase';
+import { HyponatremiaOdsGuardService } from '../services/hyponatremiaOdsGuard';
+import { HydrofluoricAcidCalciumService } from '../services/hydrofluoricAcidCalcium';
+import { InfectiveEndocarditisSurgeryService } from '../services/infectiveEndocarditisSurgery';
+import { ColchicineToxicityGuardService } from '../services/colchicineToxicityGuard';
+import { EpiglottitisAirwayGuardService } from '../services/epiglottitisAirwayGuard';
 
 const router = Router();
 
@@ -11170,6 +11175,65 @@ router.post('/methotrexate-glucarpidase/evaluate', async (req: AuthenticatedRequ
     res.json(result);
   } catch (error: any) {
     console.error('Error in /methotrexate-glucarpidase/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// ============================================================================
+// SUITE 23: HYPONATREMIA ODS, HF BURN, ENDOCARDITIS, COLCHICINE & EPIGLOTTITIS (PHASES 186–190)
+// ============================================================================
+
+// --- Phase 186: HYPONATREMIA-ODS-GUARD ---
+router.post('/hyponatremia-ods/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await HyponatremiaOdsGuardService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /hyponatremia-ods/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 187: HYDROFLUORIC-ACID-CALCIUM ---
+router.post('/hydrofluoric-acid/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await HydrofluoricAcidCalciumService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /hydrofluoric-acid/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 188: INFECTIVE-ENDOCARDITIS-SURGERY ---
+router.post('/infective-endocarditis/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await InfectiveEndocarditisSurgeryService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /infective-endocarditis/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 189: COLCHICINE-TOXICITY-GUARD ---
+router.post('/colchicine-toxicity/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await ColchicineToxicityGuardService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /colchicine-toxicity/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 190: EPIGLOTTITIS-AIRWAY-GUARD ---
+router.post('/epiglottitis-airway/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await EpiglottitisAirwayGuardService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /epiglottitis-airway/evaluate:', error);
     res.status(500).json({ error: error.message });
   }
 });
