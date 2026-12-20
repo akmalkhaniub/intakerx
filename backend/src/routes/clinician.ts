@@ -182,6 +182,11 @@ import { HydrofluoricAcidCalciumService } from '../services/hydrofluoricAcidCalc
 import { InfectiveEndocarditisSurgeryService } from '../services/infectiveEndocarditisSurgery';
 import { ColchicineToxicityGuardService } from '../services/colchicineToxicityGuard';
 import { EpiglottitisAirwayGuardService } from '../services/epiglottitisAirwayGuard';
+import { BrugadaTorsadesGuardService } from '../services/brugadaTorsadesGuard';
+import { LeukostasisHyperviscosityService } from '../services/leukostasisHyperviscosity';
+import { SympathomimeticStormGuardService } from '../services/sympathomimeticStormGuard';
+import { IschemicPriapismGuardService } from '../services/ischemicPriapismGuard';
+import { RabiesPepRigGuardService } from '../services/rabiesPepRigGuard';
 
 const router = Router();
 
@@ -11234,6 +11239,65 @@ router.post('/epiglottitis-airway/evaluate', async (req: AuthenticatedRequest, r
     res.json(result);
   } catch (error: any) {
     console.error('Error in /epiglottitis-airway/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// ============================================================================
+// SUITE 24: BRUGADA/TdP, LEUKOSTASIS, SYMPATHOMIMETIC, PRIAPISM & RABIES (PHASES 191–195)
+// ============================================================================
+
+// --- Phase 191: BRUGADA-TORSADES-GUARD ---
+router.post('/brugada-torsades/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await BrugadaTorsadesGuardService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /brugada-torsades/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 192: LEUKOSTASIS-HYPERVISCOSITY-GUARD ---
+router.post('/leukostasis-hyperviscosity/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await LeukostasisHyperviscosityService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /leukostasis-hyperviscosity/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 193: SYMPATHOMIMETIC-STORM-GUARD ---
+router.post('/sympathomimetic-storm/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await SympathomimeticStormGuardService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /sympathomimetic-storm/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 194: ISCHEMIC-PRIAPISM-GUARD ---
+router.post('/ischemic-priapism/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await IschemicPriapismGuardService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /ischemic-priapism/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 195: RABIES-PEP-RIG-GUARD ---
+router.post('/rabies-pep/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await RabiesPepRigGuardService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /rabies-pep/evaluate:', error);
     res.status(500).json({ error: error.message });
   }
 });
