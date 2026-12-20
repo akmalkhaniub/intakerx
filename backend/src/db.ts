@@ -4818,6 +4818,72 @@ export async function bootstrap() {
         logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       );
       CREATE INDEX IF NOT EXISTS idx_epiglottitis_air_pat ON epiglottitis_airway_logs(patient_id);
+
+      -- Phase 191: BRUGADA-TORSADES-GUARD
+      CREATE TABLE IF NOT EXISTS brugada_torsades_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        qtc_ms INTEGER NOT NULL,
+        brugada_storm_active BOOLEAN NOT NULL DEFAULT FALSE,
+        torsades_active BOOLEAN NOT NULL DEFAULT FALSE,
+        class_ic_brugada_block BOOLEAN NOT NULL DEFAULT FALSE,
+        qt_prolonger_tdp_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_brugada_tdp_pat ON brugada_torsades_logs(patient_id);
+
+      -- Phase 192: LEUKOSTASIS-HYPERVISCOSITY-GUARD
+      CREATE TABLE IF NOT EXISTS leukostasis_hyperviscosity_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        wbc_count_k NUMERIC(6,1) NOT NULL,
+        leukostasis_crisis_active BOOLEAN NOT NULL DEFAULT FALSE,
+        prbc_viscosity_block BOOLEAN NOT NULL DEFAULT FALSE,
+        apl_leukapheresis_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_leukostasis_pat ON leukostasis_hyperviscosity_logs(patient_id);
+
+      -- Phase 193: SYMPATHOMIMETIC-STORM-GUARD
+      CREATE TABLE IF NOT EXISTS sympathomimetic_storm_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        core_temp_c NUMERIC(4,1) NOT NULL,
+        rapid_cooling_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        beta_blocker_vasospasm_block BOOLEAN NOT NULL DEFAULT FALSE,
+        haloperidol_antichol_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_sympatho_storm_pat ON sympathomimetic_storm_logs(patient_id);
+
+      -- Phase 194: ISCHEMIC-PRIAPISM-GUARD
+      CREATE TABLE IF NOT EXISTS ischemic_priapism_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        duration_hours NUMERIC(5,1) NOT NULL,
+        ischemic_priapism_confirmed BOOLEAN NOT NULL DEFAULT FALSE,
+        aspiration_phenylephrine_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        oral_only_delay_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_priapism_pat ON ischemic_priapism_logs(patient_id);
+
+      -- Phase 195: RABIES-PEP-RIG-GUARD
+      CREATE TABLE IF NOT EXISTS rabies_pep_rig_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        hrig_dose_iu INTEGER NOT NULL DEFAULT 0,
+        hrig_indicated BOOLEAN NOT NULL DEFAULT FALSE,
+        same_site_neutralization_block BOOLEAN NOT NULL DEFAULT FALSE,
+        gluteal_vaccine_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_rabies_pep_pat ON rabies_pep_rig_logs(patient_id);
     `);
 
     console.log('Database tables and indexes verified/created.');
