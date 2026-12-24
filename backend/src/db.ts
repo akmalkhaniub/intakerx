@@ -4884,6 +4884,69 @@ export async function bootstrap() {
         logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       );
       CREATE INDEX IF NOT EXISTS idx_rabies_pep_pat ON rabies_pep_rig_logs(patient_id);
+
+      -- Phase 196: CAUDA-EQUINA-DECOMPRESSION
+      CREATE TABLE IF NOT EXISTS cauda_equina_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        pvr_bladder_ml INTEGER NOT NULL,
+        ces_classification VARCHAR(64) NOT NULL,
+        emergent_mri_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        outpatient_mri_delay_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_cauda_equina_pat ON cauda_equina_logs(patient_id);
+
+      -- Phase 197: BOERHAAVE-ESOPHAGEAL-PERF
+      CREATE TABLE IF NOT EXISTS boerhaave_perforation_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        hours_since_onset INTEGER NOT NULL,
+        boerhaave_suspected BOOLEAN NOT NULL DEFAULT FALSE,
+        barium_mediastinitis_block BOOLEAN NOT NULL DEFAULT FALSE,
+        blind_ng_tube_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_boerhaave_pat ON boerhaave_perforation_logs(patient_id);
+
+      -- Phase 198: METFORMIN-MALA-EXTRIP
+      CREATE TABLE IF NOT EXISTS metformin_mala_extrip_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        serum_lactate_mmol_l NUMERIC(5,1) NOT NULL,
+        arterial_ph NUMERIC(4,2) NOT NULL,
+        extrip_ihd_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        continued_metformin_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_mala_extrip_pat ON metformin_mala_extrip_logs(patient_id);
+
+      -- Phase 199: GIANT-CELL-ARTERITIS-VISION
+      CREATE TABLE IF NOT EXISTS giant_cell_arteritis_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        iv_methylpred_pulse_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        biopsy_wait_blindness_block BOOLEAN NOT NULL DEFAULT FALSE,
+        oral_only_visual_threat_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_gca_vision_pat ON giant_cell_arteritis_logs(patient_id);
+
+      -- Phase 200: INTRATHECAL-BACLOFEN-WITHDRAWAL
+      CREATE TABLE IF NOT EXISTS intrathecal_baclofen_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        core_temp_c NUMERIC(4,1) NOT NULL,
+        itb_withdrawal_active BOOLEAN NOT NULL DEFAULT FALSE,
+        oral_baclofen_only_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_itb_withdrawal_pat ON intrathecal_baclofen_logs(patient_id);
     `);
 
     console.log('Database tables and indexes verified/created.');
