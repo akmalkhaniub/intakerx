@@ -187,6 +187,11 @@ import { LeukostasisHyperviscosityService } from '../services/leukostasisHypervi
 import { SympathomimeticStormGuardService } from '../services/sympathomimeticStormGuard';
 import { IschemicPriapismGuardService } from '../services/ischemicPriapismGuard';
 import { RabiesPepRigGuardService } from '../services/rabiesPepRigGuard';
+import { CaudaEquinaDecompressionService } from '../services/caudaEquinaDecompression';
+import { BoerhaaveEsophagealPerfService } from '../services/boerhaaveEsophagealPerf';
+import { MetforminMalaExtripService } from '../services/metforminMalaExtrip';
+import { GiantCellArteritisVisionService } from '../services/giantCellArteritisVision';
+import { IntrathecalBaclofenWithdrawalService } from '../services/intrathecalBaclofenWithdrawal';
 
 const router = Router();
 
@@ -11298,6 +11303,65 @@ router.post('/rabies-pep/evaluate', async (req: AuthenticatedRequest, res: Respo
     res.json(result);
   } catch (error: any) {
     console.error('Error in /rabies-pep/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// ============================================================================
+// SUITE 25 (BICENTENNIAL): CES, BOERHAAVE, MALA EXTRIP, GCA & ITB (PHASES 196–200)
+// ============================================================================
+
+// --- Phase 196: CAUDA-EQUINA-DECOMPRESSION ---
+router.post('/cauda-equina/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await CaudaEquinaDecompressionService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /cauda-equina/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 197: BOERHAAVE-ESOPHAGEAL-PERF ---
+router.post('/boerhaave-perforation/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await BoerhaaveEsophagealPerfService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /boerhaave-perforation/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 198: METFORMIN-MALA-EXTRIP ---
+router.post('/metformin-mala/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await MetforminMalaExtripService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /metformin-mala/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 199: GIANT-CELL-ARTERITIS-VISION ---
+router.post('/giant-cell-arteritis/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await GiantCellArteritisVisionService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /giant-cell-arteritis/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 200: INTRATHECAL-BACLOFEN-WITHDRAWAL ---
+router.post('/intrathecal-baclofen/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await IntrathecalBaclofenWithdrawalService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /intrathecal-baclofen/evaluate:', error);
     res.status(500).json({ error: error.message });
   }
 });
