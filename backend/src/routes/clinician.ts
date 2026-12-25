@@ -192,6 +192,11 @@ import { BoerhaaveEsophagealPerfService } from '../services/boerhaaveEsophagealP
 import { MetforminMalaExtripService } from '../services/metforminMalaExtrip';
 import { GiantCellArteritisVisionService } from '../services/giantCellArteritisVision';
 import { IntrathecalBaclofenWithdrawalService } from '../services/intrathecalBaclofenWithdrawal';
+import { CentralRetinalArteryOcclusionService } from '../services/centralRetinalArteryOcclusion';
+import { AmatoxinMushroomLiverService } from '../services/amatoxinMushroomLiver';
+import { SpinalEpiduralAbscessService } from '../services/spinalEpiduralAbscess';
+import { AutoimmuneEncephalitisNmdaService } from '../services/autoimmuneEncephalitisNmda';
+import { ValproicAcidCarnitineExtripService } from '../services/valproicAcidCarnitineExtrip';
 
 const router = Router();
 
@@ -11362,6 +11367,65 @@ router.post('/intrathecal-baclofen/evaluate', async (req: AuthenticatedRequest, 
     res.json(result);
   } catch (error: any) {
     console.error('Error in /intrathecal-baclofen/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// ============================================================================
+// SUITE 26: CRAO, AMATOXIN, SPINAL EPIDURAL ABSCESS, ANTI-NMDA & VPA (PHASES 201–205)
+// ============================================================================
+
+// --- Phase 201: CENTRAL-RETINAL-ARTERY-OCCLUSION ---
+router.post('/crao-eye-stroke/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await CentralRetinalArteryOcclusionService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /crao-eye-stroke/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 202: AMATOXIN-MUSHROOM-LIVER ---
+router.post('/amatoxin-mushroom/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await AmatoxinMushroomLiverService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /amatoxin-mushroom/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 203: SPINAL-EPIDURAL-ABSCESS ---
+router.post('/spinal-epidural-abscess/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await SpinalEpiduralAbscessService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /spinal-epidural-abscess/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 204: AUTOIMMUNE-ENCEPHALITIS-NMDA ---
+router.post('/autoimmune-encephalitis/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await AutoimmuneEncephalitisNmdaService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /autoimmune-encephalitis/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 205: VALPROIC-ACID-CARNITINE-EXTRIP ---
+router.post('/valproic-acid-carnitine/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await ValproicAcidCarnitineExtripService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /valproic-acid-carnitine/evaluate:', error);
     res.status(500).json({ error: error.message });
   }
 });
