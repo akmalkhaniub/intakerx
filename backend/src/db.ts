@@ -4947,6 +4947,69 @@ export async function bootstrap() {
         logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       );
       CREATE INDEX IF NOT EXISTS idx_itb_withdrawal_pat ON intrathecal_baclofen_logs(patient_id);
+
+      -- Phase 201: CENTRAL-RETINAL-ARTERY-OCCLUSION
+      CREATE TABLE IF NOT EXISTS crao_eye_stroke_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        hours_since_vision_loss NUMERIC(5,1) NOT NULL,
+        tpa_window_eligible BOOLEAN NOT NULL DEFAULT FALSE,
+        outpatient_discharge_block BOOLEAN NOT NULL DEFAULT FALSE,
+        bp_lowering_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_crao_stroke_pat ON crao_eye_stroke_logs(patient_id);
+
+      -- Phase 202: AMATOXIN-MUSHROOM-LIVER
+      CREATE TABLE IF NOT EXISTS amatoxin_mushroom_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        gi_onset_latency_hours NUMERIC(5,1) NOT NULL,
+        amatoxin_high_suspicion BOOLEAN NOT NULL DEFAULT FALSE,
+        honeymoon_discharge_block BOOLEAN NOT NULL DEFAULT FALSE,
+        transplant_transfer_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_amatoxin_liver_pat ON amatoxin_mushroom_logs(patient_id);
+
+      -- Phase 203: SPINAL-EPIDURAL-ABSCESS
+      CREATE TABLE IF NOT EXISTS spinal_epidural_abscess_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        stat_mri_neurosurg_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        lumbar_puncture_seeding_block BOOLEAN NOT NULL DEFAULT FALSE,
+        abx_delay_for_biopsy_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_sea_abscess_pat ON spinal_epidural_abscess_logs(patient_id);
+
+      -- Phase 204: AUTOIMMUNE-ENCEPHALITIS-NMDA
+      CREATE TABLE IF NOT EXISTS autoimmune_encephalitis_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        empiric_immuno_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        haloperidol_nms_block BOOLEAN NOT NULL DEFAULT FALSE,
+        teratoma_screening_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_nmda_enceph_pat ON autoimmune_encephalitis_logs(patient_id);
+
+      -- Phase 205: VALPROIC-ACID-CARNITINE-EXTRIP
+      CREATE TABLE IF NOT EXISTS valproic_acid_carnitine_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        serum_vpa_mg_l NUMERIC(6,1) NOT NULL,
+        serum_ammonia_umol_l INTEGER NOT NULL,
+        iv_carnitine_load_mg INTEGER NOT NULL DEFAULT 0,
+        extrip_hd_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_vpa_carnitine_pat ON valproic_acid_carnitine_logs(patient_id);
     `);
 
     console.log('Database tables and indexes verified/created.');
