@@ -5010,6 +5010,69 @@ export async function bootstrap() {
         logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       );
       CREATE INDEX IF NOT EXISTS idx_vpa_carnitine_pat ON valproic_acid_carnitine_logs(patient_id);
+
+      -- Phase 206: ECTOPIC-PREGNANCY-GUARD
+      CREATE TABLE IF NOT EXISTS ectopic_pregnancy_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        beta_hcg_miu_ml INTEGER NOT NULL,
+        stat_or_surgery_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        mtx_contraindication_block BOOLEAN NOT NULL DEFAULT FALSE,
+        rhogam_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_ectopic_preg_pat ON ectopic_pregnancy_logs(patient_id);
+
+      -- Phase 207: THEOPHYLLINE-EXTRIP-GUARD
+      CREATE TABLE IF NOT EXISTS theophylline_extrip_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        serum_theophylline_mg_l NUMERIC(5,1) NOT NULL,
+        extrip_hd_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        adenosine_antagonism_block BOOLEAN NOT NULL DEFAULT FALSE,
+        phenytoin_seizure_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_theophylline_extrip_pat ON theophylline_extrip_logs(patient_id);
+
+      -- Phase 208: SVC-SYNDROME-AIRWAY-GUARD
+      CREATE TABLE IF NOT EXISTS svc_syndrome_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        yu_grade_4_emergency BOOLEAN NOT NULL DEFAULT FALSE,
+        pre_biopsy_steroid_block BOOLEAN NOT NULL DEFAULT FALSE,
+        upper_extremity_iv_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_svc_syndrome_pat ON svc_syndrome_logs(patient_id);
+
+      -- Phase 209: LUDWIGS-ANGINA-AIRWAY
+      CREATE TABLE IF NOT EXISTS ludwigs_angina_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        awake_fiberoptic_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        rsi_paralytic_collapse_block BOOLEAN NOT NULL DEFAULT FALSE,
+        blind_nasal_intubation_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_ludwigs_airway_pat ON ludwigs_angina_logs(patient_id);
+
+      -- Phase 210: PARAQUAT-OXYGEN-GUARD
+      CREATE TABLE IF NOT EXISTS paraquat_oxygen_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        paraquat_mg_kg NUMERIC(6,1) NOT NULL,
+        spo2_pct INTEGER NOT NULL,
+        oxygen_redox_toxicity_block BOOLEAN NOT NULL DEFAULT FALSE,
+        immunosuppression_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_paraquat_o2_pat ON paraquat_oxygen_logs(patient_id);
     `);
 
     console.log('Database tables and indexes verified/created.');
