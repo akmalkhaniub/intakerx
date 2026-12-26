@@ -197,6 +197,11 @@ import { AmatoxinMushroomLiverService } from '../services/amatoxinMushroomLiver'
 import { SpinalEpiduralAbscessService } from '../services/spinalEpiduralAbscess';
 import { AutoimmuneEncephalitisNmdaService } from '../services/autoimmuneEncephalitisNmda';
 import { ValproicAcidCarnitineExtripService } from '../services/valproicAcidCarnitineExtrip';
+import { EctopicPregnancyGuardService } from '../services/ectopicPregnancyGuard';
+import { TheophyllineExtripGuardService } from '../services/theophyllineExtripGuard';
+import { SvcSyndromeAirwayGuardService } from '../services/svcSyndromeAirwayGuard';
+import { LudwigsAnginaAirwayService } from '../services/ludwigsAnginaAirway';
+import { ParaquatOxygenGuardService } from '../services/paraquatOxygenGuard';
 
 const router = Router();
 
@@ -11426,6 +11431,65 @@ router.post('/valproic-acid-carnitine/evaluate', async (req: AuthenticatedReques
     res.json(result);
   } catch (error: any) {
     console.error('Error in /valproic-acid-carnitine/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// ============================================================================
+// SUITE 27: ECTOPIC, THEOPHYLLINE, SVC SYNDROME, LUDWIG'S & PARAQUAT (PHASES 206–210)
+// ============================================================================
+
+// --- Phase 206: ECTOPIC-PREGNANCY-GUARD ---
+router.post('/ectopic-pregnancy/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await EctopicPregnancyGuardService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /ectopic-pregnancy/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 207: THEOPHYLLINE-EXTRIP-GUARD ---
+router.post('/theophylline-extrip/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await TheophyllineExtripGuardService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /theophylline-extrip/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 208: SVC-SYNDROME-AIRWAY-GUARD ---
+router.post('/svc-syndrome/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await SvcSyndromeAirwayGuardService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /svc-syndrome/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 209: LUDWIGS-ANGINA-AIRWAY ---
+router.post('/ludwigs-angina/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await LudwigsAnginaAirwayService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /ludwigs-angina/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 210: PARAQUAT-OXYGEN-GUARD ---
+router.post('/paraquat-oxygen/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await ParaquatOxygenGuardService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /paraquat-oxygen/evaluate:', error);
     res.status(500).json({ error: error.message });
   }
 });
