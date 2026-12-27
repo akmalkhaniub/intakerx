@@ -202,6 +202,11 @@ import { TheophyllineExtripGuardService } from '../services/theophyllineExtripGu
 import { SvcSyndromeAirwayGuardService } from '../services/svcSyndromeAirwayGuard';
 import { LudwigsAnginaAirwayService } from '../services/ludwigsAnginaAirway';
 import { ParaquatOxygenGuardService } from '../services/paraquatOxygenGuard';
+import { CerebralVenousSinusThrombosisService } from '../services/cerebralVenousSinusThrombosis';
+import { LeadEncephalopathyChelationService } from '../services/leadEncephalopathyChelation';
+import { PeripartumCardiomyopathyService } from '../services/peripartumCardiomyopathy';
+import { SpontaneousBacterialPeritonitisService } from '../services/spontaneousBacterialPeritonitis';
+import { TraliTacoArbitratorService } from '../services/traliTacoArbitrator';
 
 const router = Router();
 
@@ -11490,6 +11495,65 @@ router.post('/paraquat-oxygen/evaluate', async (req: AuthenticatedRequest, res: 
     res.json(result);
   } catch (error: any) {
     console.error('Error in /paraquat-oxygen/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// ============================================================================
+// SUITE 28: CVST, LEAD ENCEPHALOPATHY, PPCM, SBP ALBUMIN & TRALI/TACO (PHASES 211–215)
+// ============================================================================
+
+// --- Phase 211: CEREBRAL-VENOUS-SINUS-THROMBOSIS ---
+router.post('/cvst-anticoag/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await CerebralVenousSinusThrombosisService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /cvst-anticoag/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 212: LEAD-ENCEPHALOPATHY-CHELATION ---
+router.post('/lead-chelation/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await LeadEncephalopathyChelationService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /lead-chelation/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 213: PERIPARTUM-CARDIOMYOPATHY ---
+router.post('/peripartum-cardiomyopathy/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await PeripartumCardiomyopathyService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /peripartum-cardiomyopathy/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 214: SPONTANEOUS-BACTERIAL-PERITONITIS ---
+router.post('/sbp-albumin/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await SpontaneousBacterialPeritonitisService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /sbp-albumin/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 215: TRALI-TACO-ARBITRATOR ---
+router.post('/trali-taco/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await TraliTacoArbitratorService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /trali-taco/evaluate:', error);
     res.status(500).json({ error: error.message });
   }
 });
