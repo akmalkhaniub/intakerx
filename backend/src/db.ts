@@ -5073,6 +5073,68 @@ export async function bootstrap() {
         logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       );
       CREATE INDEX IF NOT EXISTS idx_paraquat_o2_pat ON paraquat_oxygen_logs(patient_id);
+
+      -- Phase 211: CEREBRAL-VENOUS-SINUS-THROMBOSIS
+      CREATE TABLE IF NOT EXISTS cvst_anticoag_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        therapeutic_heparin_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        hemorrhage_withhold_block BOOLEAN NOT NULL DEFAULT FALSE,
+        hemicraniectomy_alert BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_cvst_anticoag_pat ON cvst_anticoag_logs(patient_id);
+
+      -- Phase 212: LEAD-ENCEPHALOPATHY-CHELATION
+      CREATE TABLE IF NOT EXISTS lead_encephalopathy_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        blood_lead_mcg_dl INTEGER NOT NULL,
+        dual_bal_edta_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        edta_before_bal_block BOOLEAN NOT NULL DEFAULT FALSE,
+        lp_herniation_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_lead_chelation_pat ON lead_encephalopathy_logs(patient_id);
+
+      -- Phase 213: PERIPARTUM-CARDIOMYOPATHY
+      CREATE TABLE IF NOT EXISTS peripartum_cardiomyopathy_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        lvef_pct INTEGER NOT NULL,
+        teratogenic_gdmt_block BOOLEAN NOT NULL DEFAULT FALSE,
+        anticoagulation_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_ppcm_cardio_pat ON peripartum_cardiomyopathy_logs(patient_id);
+
+      -- Phase 214: SPONTANEOUS-BACTERIAL-PERITONITIS
+      CREATE TABLE IF NOT EXISTS sbp_albumin_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        ascitic_pmn_count INTEGER NOT NULL,
+        albumin_day1_grams INTEGER NOT NULL DEFAULT 0,
+        nsbb_hrs_block BOOLEAN NOT NULL DEFAULT FALSE,
+        secondary_peritonitis_alert BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_sbp_albumin_pat ON sbp_albumin_logs(patient_id);
+
+      -- Phase 215: TRALI-TACO-ARBITRATOR
+      CREATE TABLE IF NOT EXISTS trali_taco_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        likely_syndrome VARCHAR(64) NOT NULL,
+        stop_transfusion_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        trali_diuretic_shock_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_trali_taco_pat ON trali_taco_logs(patient_id);
     `);
 
     console.log('Database tables and indexes verified/created.');
