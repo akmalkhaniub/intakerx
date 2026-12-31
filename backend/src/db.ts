@@ -5135,6 +5135,69 @@ export async function bootstrap() {
         logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       );
       CREATE INDEX IF NOT EXISTS idx_trali_taco_pat ON trali_taco_logs(patient_id);
+
+      -- Phase 216: TOXIC-MEGACOLON-GUARD
+      CREATE TABLE IF NOT EXISTS toxic_megacolon_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        colon_diameter_cm NUMERIC(4,1) NOT NULL,
+        toxic_megacolon_confirmed BOOLEAN NOT NULL DEFAULT FALSE,
+        antimotility_opioid_block BOOLEAN NOT NULL DEFAULT FALSE,
+        colonoscopy_barium_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_toxic_megacolon_pat ON toxic_megacolon_logs(patient_id);
+
+      -- Phase 217: ACUTE-INTERMITTENT-PORPHYRIA
+      CREATE TABLE IF NOT EXISTS acute_porphyria_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        hemin_dose_mg INTEGER NOT NULL DEFAULT 0,
+        iv_hemin_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        porphyrinogenic_drug_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_porphyria_hemin_pat ON acute_porphyria_logs(patient_id);
+
+      -- Phase 218: TETANUS-HTIG-SPASM-GUARD
+      CREATE TABLE IF NOT EXISTS tetanus_htig_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        htig_500iu_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        penicillin_gaba_caution BOOLEAN NOT NULL DEFAULT FALSE,
+        early_tracheostomy_alert BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_tetanus_htig_pat ON tetanus_htig_logs(patient_id);
+
+      -- Phase 219: HIGH-ALTITUDE-HACE-HAPE
+      CREATE TABLE IF NOT EXISTS high_altitude_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        altitude_meters INTEGER NOT NULL,
+        immediate_descent_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        hape_furosemide_block BOOLEAN NOT NULL DEFAULT FALSE,
+        continued_ascent_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_high_altitude_pat ON high_altitude_logs(patient_id);
+
+      -- Phase 220: PEDIATRIC-INTUSSUSCEPTION
+      CREATE TABLE IF NOT EXISTS pediatric_intussusception_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        patient_age_months INTEGER NOT NULL,
+        enema_perforation_block BOOLEAN NOT NULL DEFAULT FALSE,
+        stat_peds_surgery_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        lead_point_age_alert BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_peds_intussus_pat ON pediatric_intussusception_logs(patient_id);
     `);
 
     console.log('Database tables and indexes verified/created.');
