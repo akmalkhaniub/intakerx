@@ -207,6 +207,11 @@ import { LeadEncephalopathyChelationService } from '../services/leadEncephalopat
 import { PeripartumCardiomyopathyService } from '../services/peripartumCardiomyopathy';
 import { SpontaneousBacterialPeritonitisService } from '../services/spontaneousBacterialPeritonitis';
 import { TraliTacoArbitratorService } from '../services/traliTacoArbitrator';
+import { ToxicMegacolonGuardService } from '../services/toxicMegacolonGuard';
+import { AcuteIntermittentPorphyriaService } from '../services/acuteIntermittentPorphyria';
+import { TetanusHtigSpasmGuardService } from '../services/tetanusHtigSpasmGuard';
+import { HighAltitudeHaceHapeService } from '../services/highAltitudeHaceHape';
+import { PediatricIntussusceptionService } from '../services/pediatricIntussusception';
 
 const router = Router();
 
@@ -11554,6 +11559,65 @@ router.post('/trali-taco/evaluate', async (req: AuthenticatedRequest, res: Respo
     res.json(result);
   } catch (error: any) {
     console.error('Error in /trali-taco/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// ============================================================================
+// SUITE 29: TOXIC MEGACOLON, PORPHYRIA, TETANUS, HACE/HAPE & INTUSSUSCEPTION (PHASES 216–220)
+// ============================================================================
+
+// --- Phase 216: TOXIC-MEGACOLON-GUARD ---
+router.post('/toxic-megacolon/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await ToxicMegacolonGuardService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /toxic-megacolon/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 217: ACUTE-INTERMITTENT-PORPHYRIA ---
+router.post('/acute-porphyria/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await AcuteIntermittentPorphyriaService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /acute-porphyria/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 218: TETANUS-HTIG-SPASM-GUARD ---
+router.post('/tetanus-htig/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await TetanusHtigSpasmGuardService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /tetanus-htig/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 219: HIGH-ALTITUDE-HACE-HAPE ---
+router.post('/high-altitude/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await HighAltitudeHaceHapeService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /high-altitude/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 220: PEDIATRIC-INTUSSUSCEPTION ---
+router.post('/pediatric-intussusception/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await PediatricIntussusceptionService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /pediatric-intussusception/evaluate:', error);
     res.status(500).json({ error: error.message });
   }
 });
