@@ -5198,6 +5198,66 @@ export async function bootstrap() {
         logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       );
       CREATE INDEX IF NOT EXISTS idx_peds_intussus_pat ON pediatric_intussusception_logs(patient_id);
+
+      -- Phase 221: LEMIERRES-SYNDROME-GUARD
+      CREATE TABLE IF NOT EXISTS lemierres_syndrome_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        lemierres_suspected BOOLEAN NOT NULL DEFAULT FALSE,
+        anaerobic_coverage_failure_block BOOLEAN NOT NULL DEFAULT FALSE,
+        anticoag_escalation_indicated BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_lemierres_pat ON lemierres_syndrome_logs(patient_id);
+
+      -- Phase 222: MARINE-NEUROTOXIN-ARBITRATOR
+      CREATE TABLE IF NOT EXISTS marine_neurotoxin_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        likely_toxin_syndrome VARCHAR(64) NOT NULL,
+        airway_ventilatory_alert BOOLEAN NOT NULL DEFAULT FALSE,
+        mannitol_dehydration_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_marine_toxin_pat ON marine_neurotoxin_logs(patient_id);
+
+      -- Phase 223: REYES-SYNDROME-ASPIRIN-GUARD
+      CREATE TABLE IF NOT EXISTS reyes_syndrome_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        reyes_suspected BOOLEAN NOT NULL DEFAULT FALSE,
+        pediatric_salicylate_block BOOLEAN NOT NULL DEFAULT FALSE,
+        icp_hypoglycemia_protocol BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_reyes_syndrome_pat ON reyes_syndrome_logs(patient_id);
+
+      -- Phase 224: POST-ERCP-PANCREATITIS-GUARD
+      CREATE TABLE IF NOT EXISTS post_ercp_pancreatitis_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        high_risk_pep BOOLEAN NOT NULL DEFAULT FALSE,
+        rectal_indomethacin_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        oral_nsaid_substitution_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_post_ercp_pep_pat ON post_ercp_pancreatitis_logs(patient_id);
+
+      -- Phase 225: SIGMOID-VOLVULUS-GUARD
+      CREATE TABLE IF NOT EXISTS sigmoid_volvulus_logs (
+        id SERIAL PRIMARY KEY,
+        patient_id INTEGER REFERENCES patients(id) ON DELETE CASCADE,
+        stat_hartmann_resection_mandated BOOLEAN NOT NULL DEFAULT FALSE,
+        endoscopic_perforation_block BOOLEAN NOT NULL DEFAULT FALSE,
+        blind_rectal_tube_block BOOLEAN NOT NULL DEFAULT FALSE,
+        eval_output JSONB DEFAULT '{}'::jsonb,
+        logged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      CREATE INDEX IF NOT EXISTS idx_sigmoid_volvulus_pat ON sigmoid_volvulus_logs(patient_id);
     `);
 
     console.log('Database tables and indexes verified/created.');
