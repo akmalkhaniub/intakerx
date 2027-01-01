@@ -212,6 +212,11 @@ import { AcuteIntermittentPorphyriaService } from '../services/acuteIntermittent
 import { TetanusHtigSpasmGuardService } from '../services/tetanusHtigSpasmGuard';
 import { HighAltitudeHaceHapeService } from '../services/highAltitudeHaceHape';
 import { PediatricIntussusceptionService } from '../services/pediatricIntussusception';
+import { LemierresSyndromeGuardService } from '../services/lemierresSyndromeGuard';
+import { MarineNeurotoxinArbitratorService } from '../services/marineNeurotoxinArbitrator';
+import { ReyesSyndromeAspirinGuardService } from '../services/reyesSyndromeAspirinGuard';
+import { PostErcpPancreatitisGuardService } from '../services/postErcpPancreatitisGuard';
+import { SigmoidVolvulusGuardService } from '../services/sigmoidVolvulusGuard';
 
 const router = Router();
 
@@ -11618,6 +11623,65 @@ router.post('/pediatric-intussusception/evaluate', async (req: AuthenticatedRequ
     res.json(result);
   } catch (error: any) {
     console.error('Error in /pediatric-intussusception/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// ============================================================================
+// SUITE 30: LEMIERRE'S, MARINE TOXINS, REYE'S, POST-ERCP & VOLVULUS (PHASES 221–225)
+// ============================================================================
+
+// --- Phase 221: LEMIERRES-SYNDROME-GUARD ---
+router.post('/lemierres-syndrome/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await LemierresSyndromeGuardService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /lemierres-syndrome/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 222: MARINE-NEUROTOXIN-ARBITRATOR ---
+router.post('/marine-neurotoxin/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await MarineNeurotoxinArbitratorService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /marine-neurotoxin/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 223: REYES-SYNDROME-ASPIRIN-GUARD ---
+router.post('/reyes-syndrome/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await ReyesSyndromeAspirinGuardService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /reyes-syndrome/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 224: POST-ERCP-PANCREATITIS-GUARD ---
+router.post('/post-ercp-pancreatitis/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await PostErcpPancreatitisGuardService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /post-ercp-pancreatitis/evaluate:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// --- Phase 225: SIGMOID-VOLVULUS-GUARD ---
+router.post('/sigmoid-volvulus/evaluate', async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await SigmoidVolvulusGuardService.recordEvaluation(req.body);
+    res.json(result);
+  } catch (error: any) {
+    console.error('Error in /sigmoid-volvulus/evaluate:', error);
     res.status(500).json({ error: error.message });
   }
 });
